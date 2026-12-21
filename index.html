@@ -284,7 +284,17 @@
   .t-time{font-size:0.82rem;color:var(--muted);white-space:nowrap;}
 
   /* ---------- about ---------- */
-  .about{padding:clamp(30px,5vw,46px) 0 clamp(50px,7vw,70px);display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(24px,5vw,50px);}
+  .nosotros-wrap{padding:clamp(30px,5vw,46px) 0 clamp(50px,7vw,70px);}
+  .tabs{display:flex;gap:10px;margin:0 0 26px;flex-wrap:wrap;}
+  .tab-btn{
+    padding:9px 18px;border-radius:999px;cursor:pointer;
+    border:1px solid var(--line-strong);background:transparent;color:var(--muted);
+    font-family:'Figtree',sans-serif;font-weight:600;font-size:0.84rem;
+    transition:color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+  }
+  .tab-btn:hover{color:var(--ink);border-color:var(--accent);}
+  .tab-btn.active{background:var(--accent);color:var(--accent-ink);border-color:transparent;}
+  .about{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(24px,5vw,50px);}
   @media (max-width:720px){ .about{grid-template-columns:1fr;} }
   .about h2{font-size:clamp(1.4rem,3.4vw,1.9rem);margin:6px 0 14px;}
   .about p{color:var(--muted);line-height:1.68;font-size:0.96rem;margin:0 0 12px;}
@@ -292,7 +302,6 @@
   .stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;}
   .stat .num{font-family:'Big Shoulders Display';font-weight:800;font-size:1.9rem;color:var(--accent);line-height:1;}
   .stat .lbl{font-size:0.74rem;color:var(--muted);letter-spacing:0.04em;margin-top:4px;}
-  .salasaca{border-top:1px solid var(--line);padding-top:clamp(30px,5vw,46px);}
 
   /* ---------- buzon ---------- */
   .buzon{
@@ -454,33 +463,47 @@
     </div>
   </section>
 
-  <section class="about" id="nosotros">
-    <div>
-      <p class="eyebrow">Raíces</p>
-      <h2 class="display" style="text-transform:none;letter-spacing:normal;">Kausay: la palabra kichwa para &ldquo;vida&rdquo;</h2>
-      <p>En la cosmovisión andina, <em style="font-style:normal;color:var(--accent);">kausay</em> no es solo existir: es vivir en equilibrio con la Pachamama, la comunidad y la música que acompaña cada siembra, cada cosecha y cada fiesta. El sonido de la zampoña, el charango, la quena y el bombo ha marcado ese ritmo durante generaciones.</p>
-      <p>Esta rotación reúne sanjuanitos, albazos, yaravíes y otras piezas del folclor andino &mdash; de Ecuador y de toda la región &mdash; para que ese sonido siga vivo, sonando sin parar, para quien quiera escucharlo.</p>
+  <section class="nosotros-wrap" id="nosotros">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Nosotros</p>
+        <h2 class="display">Raíces y gente</h2>
+      </div>
     </div>
-    <div class="stat-grid">
-      <div class="stat"><div class="num mono" id="statTracks">203</div><div class="lbl">canciones en rotación</div></div>
-      <div class="stat"><div class="num mono" id="statHours">16h</div><div class="lbl">de ciclo continuo</div></div>
-      <div class="stat"><div class="num mono">128k</div><div class="lbl">bitrate mp3</div></div>
-      <div class="stat"><div class="num mono">∞</div><div class="lbl">repeticiones del ciclo</div></div>
-    </div>
-  </section>
 
-  <section class="about salasaca">
-    <div>
-      <p class="eyebrow">Dedicado a</p>
-      <h2 class="display" style="text-transform:none;letter-spacing:normal;">El pueblo Salasaca</h2>
-      <p>El pueblo Salasaca vive en 17 comunidades del cantón Pelileo, en Tungurahua, y es uno de los pueblos kichwa de la Sierra ecuatoriana. Música y fiesta van de la mano en su calendario: las fiestas de Caporales marcan la primera cosecha, Corpus Christi la gran cosecha y los Pendoneros y Capitán acompañan la siembra, todas al son del pingullo y el bombo &mdash; y en junio, el Inti Raymi reúne danzas y rituales colectivos durante varios días.</p>
-      <p>Se les reconoce por su vestimenta &mdash; camisa y pantalón blanco de lienzo, poncho negro largo y angosto, sombrero de lana blanco con cinta roja o verde &mdash; y por sus tapices tejidos a mano en telares, teñidos con cochinilla, índigo y nogal, que cuentan su historia hilo a hilo. Esta sección de Kausay Radio es un pequeño homenaje a esa identidad que sigue viva.</p>
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" type="button" role="tab" data-panel="kausay">Kausay</button>
+      <button class="tab-btn" type="button" role="tab" data-panel="salasaca">Pueblo Salasaca</button>
     </div>
-    <div class="stat-grid">
-      <div class="stat"><div class="num mono">~12,000</div><div class="lbl">habitantes</div></div>
-      <div class="stat"><div class="num mono">17</div><div class="lbl">comunidades</div></div>
-      <div class="stat"><div class="num mono">Kichwa</div><div class="lbl">idioma vivo</div></div>
-      <div class="stat"><div class="num mono">Tapices</div><div class="lbl">tejidos en telar</div></div>
+
+    <div class="about tab-panel" data-panel-content="kausay">
+      <div>
+        <p class="eyebrow">Raíces</p>
+        <h2 class="display" style="text-transform:none;letter-spacing:normal;">Kausay: la palabra kichwa para &ldquo;vida&rdquo;</h2>
+        <p>En la cosmovisión andina, <em style="font-style:normal;color:var(--accent);">kausay</em> no es solo existir: es vivir en equilibrio con la Pachamama, la comunidad y la música que acompaña cada siembra, cada cosecha y cada fiesta. El sonido de la zampoña, el charango, la quena y el bombo ha marcado ese ritmo durante generaciones.</p>
+        <p>Esta rotación reúne sanjuanitos, albazos, yaravíes y otras piezas del folclor andino &mdash; de Ecuador y de toda la región &mdash; para que ese sonido siga vivo, sonando sin parar, para quien quiera escucharlo.</p>
+      </div>
+      <div class="stat-grid">
+        <div class="stat"><div class="num mono" id="statTracks">203</div><div class="lbl">canciones en rotación</div></div>
+        <div class="stat"><div class="num mono" id="statHours">16h</div><div class="lbl">de ciclo continuo</div></div>
+        <div class="stat"><div class="num mono">128k</div><div class="lbl">bitrate mp3</div></div>
+        <div class="stat"><div class="num mono">∞</div><div class="lbl">repeticiones del ciclo</div></div>
+      </div>
+    </div>
+
+    <div class="about tab-panel" data-panel-content="salasaca" hidden>
+      <div>
+        <p class="eyebrow">Dedicado a</p>
+        <h2 class="display" style="text-transform:none;letter-spacing:normal;">El pueblo Salasaca</h2>
+        <p>El pueblo Salasaca vive en 17 comunidades del cantón Pelileo, en Tungurahua, y es uno de los pueblos kichwa de la Sierra ecuatoriana. Música y fiesta van de la mano en su calendario: las fiestas de Caporales marcan la primera cosecha, Corpus Christi la gran cosecha y los Pendoneros y Capitán acompañan la siembra, todas al son del pingullo y el bombo &mdash; y en junio, el Inti Raymi reúne danzas y rituales colectivos durante varios días.</p>
+        <p>Se les reconoce por su vestimenta &mdash; camisa y pantalón blanco de lienzo, poncho negro largo y angosto, sombrero de lana blanco con cinta roja o verde &mdash; y por sus tapices tejidos a mano en telares, teñidos con cochinilla, índigo y nogal, que cuentan su historia hilo a hilo. Esta sección de Kausay Radio es un pequeño homenaje a esa identidad que sigue viva.</p>
+      </div>
+      <div class="stat-grid">
+        <div class="stat"><div class="num mono">~12,000</div><div class="lbl">habitantes</div></div>
+        <div class="stat"><div class="num mono">17</div><div class="lbl">comunidades</div></div>
+        <div class="stat"><div class="num mono">Kichwa</div><div class="lbl">idioma vivo</div></div>
+        <div class="stat"><div class="num mono">Tapices</div><div class="lbl">tejidos en telar</div></div>
+      </div>
     </div>
   </section>
 
@@ -835,6 +858,17 @@
     });
 
   buildWaveform();
+
+  // ---- pestanas de "Nosotros" ----
+  var tabBtns = document.querySelectorAll('.tab-btn');
+  var tabPanels = document.querySelectorAll('[data-panel-content]');
+  tabBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var target = btn.getAttribute('data-panel');
+      tabBtns.forEach(function(b){ b.classList.toggle('active', b === btn); });
+      tabPanels.forEach(function(p){ p.hidden = p.getAttribute('data-panel-content') !== target; });
+    });
+  });
 })();
 </script>
 
