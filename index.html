@@ -336,7 +336,6 @@
       <span class="tagline">by Rene Masaquiza</span>
     </div>
     <div class="stats-pill">
-      <span id="trackCountChip">203 piezas</span>
       <button class="theme-toggle" id="themeToggle" type="button">
         <svg id="themeIcon" viewBox="0 0 24 24" fill="currentColor"></svg>
         <span id="themeLabel">Modo claro</span>
@@ -707,7 +706,6 @@
       state.cumulative = built.cum;
       state.totalSeconds = built.total;
 
-      document.getElementById('trackCountChip').textContent = data.length + ' piezas';
       document.getElementById('statTracks').textContent = data.length;
       var hours = (built.total/3600);
       document.getElementById('statHours').textContent = (hours < 10 ? hours.toFixed(1) : Math.round(hours)) + 'h';
