@@ -33,6 +33,17 @@
     try{ localStorage.setItem('kausay-theme', next); }catch(err){}
   });
 
+  // ---- menu movil (hamburguesa) ----
+  document.addEventListener('click', function(e){
+    var toggle = e.target.closest('#navToggle');
+    var navLink = e.target.closest('.topnav a');
+    var nav = document.querySelector('.topnav');
+    if (!nav) return;
+    if (toggle){ nav.classList.toggle('open'); return; }
+    if (navLink){ nav.classList.remove('open'); return; }
+    if (!e.target.closest('.topnav')) nav.classList.remove('open');
+  });
+
   /* =========================================================
      REPRODUCTOR (persiste entre paginas: audio, estado y
      elementos de la barra de transporte viven fuera de <main>,
