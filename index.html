@@ -14,383 +14,20 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Figtree:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg:#10161D;
-    --bg-soft:#16202B;
-    --surface:#1C2733;
-    --surface-2:#263444;
-    --line:rgba(226,236,244,0.10);
-    --line-strong:rgba(226,236,244,0.20);
-    --ink:#E7F0F5;
-    --muted:#8D96A8;
-    --muted-dim:#657186;
-    --accent:#5BC2C9;
-    --accent-soft:#A6E8EA;
-    --accent-ink:#07181A;
-    --rose:#E8637A;
-    --teal:#6B8CAE;
-    --shadow: 0 30px 60px -25px rgba(0,0,0,0.6);
-    color-scheme: dark;
-    transition: background 0.25s ease, color 0.25s ease;
-  }
-  :root[data-theme="light"]{
-    --bg:#EAF1F5;
-    --bg-soft:#DCE8ED;
-    --surface:#FFFFFF;
-    --surface-2:#DCE8ED;
-    --line:rgba(18,30,38,0.10);
-    --line-strong:rgba(18,30,38,0.20);
-    --ink:#122026;
-    --muted:#52707D;
-    --muted-dim:#78919C;
-    --accent:#1F8C94;
-    --accent-soft:#0E5F66;
-    --accent-ink:#FFFFFF;
-    --rose:#C94461;
-    --teal:#4A7E94;
-    --shadow: 0 30px 60px -30px rgba(18,30,38,0.22);
-    color-scheme: light;
-  }
-
-  *{box-sizing:border-box;}
-  html,body{margin:0;padding:0;}
-  html{scroll-behavior:smooth;}
-  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} }
-  main[id], section[id]{scroll-margin-top:84px;}
-  body{
-    background:
-      radial-gradient(900px 500px at 15% -10%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 60%),
-      radial-gradient(700px 500px at 100% 0%, color-mix(in srgb, var(--teal) 14%, transparent), transparent 55%),
-      var(--bg);
-    color:var(--ink);
-    font-family:'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
-    -webkit-font-smoothing:antialiased;
-    padding-bottom:92px;
-    transition: background-color 0.25s ease, color 0.25s ease;
-  }
-  img{max-width:100%;}
-  [hidden]{display:none!important;}
-  a{color:var(--teal);}
-  ::selection{background:var(--accent);color:var(--accent-ink);}
-
-  .display{
-    font-family:'Big Shoulders Display', 'Arial Narrow', sans-serif;
-    font-weight:800;
-    text-transform:uppercase;
-    letter-spacing:0.01em;
-  }
-  .mono{
-    font-family:'JetBrains Mono', ui-monospace, monospace;
-    font-variant-numeric: tabular-nums;
-  }
-  .eyebrow{
-    font-family:'JetBrains Mono', ui-monospace, monospace;
-    font-size:0.72rem;
-    letter-spacing:0.18em;
-    text-transform:uppercase;
-    color:var(--muted);
-  }
-
-  .wrap{max-width:980px;margin:0 auto;padding:0 clamp(16px,4vw,40px);}
-
-  /* ---------- top bar ---------- */
-  header.topbar{
-    border-bottom:1px solid var(--line);
-    background:color-mix(in srgb, var(--bg) 72%, transparent);
-    backdrop-filter:blur(10px);
-    position:sticky;top:0;z-index:20;
-  }
-  .topbar-inner{
-    display:flex;align-items:center;justify-content:space-between;
-    gap:16px;padding:16px clamp(16px,4vw,40px);
-    max-width:980px;margin:0 auto;
-  }
-  .brand{display:flex;align-items:baseline;gap:10px;}
-  .brand .display{font-size:clamp(1.3rem,3vw,1.6rem);line-height:1;}
-  .brand .tagline{font-size:0.78rem;color:var(--muted);letter-spacing:0.04em;}
-  .stats-pill{
-    display:flex;align-items:center;gap:14px;
-    font-size:0.78rem;color:var(--muted);
-  }
-  .live-chip{
-    display:inline-flex;align-items:center;gap:7px;
-    padding:5px 11px;border-radius:999px;
-    border:1px solid var(--line-strong);
-    font-family:'JetBrains Mono',monospace;
-    font-size:0.72rem;letter-spacing:0.08em;
-    color:var(--ink);
-  }
-  .live-dot{width:7px;height:7px;border-radius:50%;background:var(--muted-dim);}
-  .live-chip.on .live-dot{background:var(--rose);box-shadow:0 0 0 0 color-mix(in srgb, var(--rose) 60%, transparent);animation:pulse-dot 1.8s infinite;}
-  .live-chip.on{border-color:color-mix(in srgb, var(--rose) 40%, transparent);color:var(--rose);}
-  @keyframes pulse-dot{
-    0%{box-shadow:0 0 0 0 color-mix(in srgb, var(--rose) 55%, transparent);}
-    70%{box-shadow:0 0 0 9px color-mix(in srgb, var(--rose) 0%, transparent);}
-    100%{box-shadow:0 0 0 0 color-mix(in srgb, var(--rose) 0%, transparent);}
-  }
-
-  .theme-toggle{
-    display:inline-flex;align-items:center;gap:7px;
-    padding:5px 12px;border-radius:999px;
-    border:1px solid var(--line-strong);
-    background:transparent;color:var(--muted);
-    font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.04em;
-    cursor:pointer;
-  }
-  .theme-toggle:hover{color:var(--ink);border-color:var(--accent);}
-  .theme-toggle svg{width:13px;height:13px;flex-shrink:0;}
-
-  .topnav{display:flex;align-items:center;gap:22px;}
-  .topnav a{
-    color:var(--muted);text-decoration:none;font-size:0.84rem;font-weight:600;
-    letter-spacing:0.02em;transition:color 0.15s ease;
-  }
-  .topnav a:hover{color:var(--accent);}
-  @media (max-width:820px){ .topnav{display:none;} }
-
-  /* ---------- hero ---------- */
-  .hero{
-    padding:clamp(36px,6vw,64px) 0 clamp(28px,5vw,44px);
-    display:grid;grid-template-columns:minmax(220px,280px) 1fr;
-    gap:clamp(24px,5vw,56px);align-items:center;
-  }
-  @media (max-width:720px){ .hero{grid-template-columns:1fr;justify-items:center;text-align:center;} }
-
-  .sonar-wrap{
-    position:relative;width:min(280px,70vw);aspect-ratio:1;
-    display:flex;align-items:center;justify-content:center;
-    margin:0 auto;
-  }
-  .sonar-ring{
-    position:absolute;border-radius:50%;
-    border:1.5px solid var(--line-strong);
-  }
-  .sonar-ring.r1{width:46%;height:46%;}
-  .sonar-ring.r2{width:67%;height:67%;}
-  .sonar-ring.r3{width:88%;height:88%;}
-  .sonar-wrap.active .sonar-ring{
-    border-color:color-mix(in srgb, var(--accent) 50%, transparent);
-    animation:sonarping 3s ease-out infinite;
-    opacity:0;
-  }
-  .sonar-wrap.active .sonar-ring.r2{animation-delay:1s;}
-  .sonar-wrap.active .sonar-ring.r3{animation-delay:2s;}
-  @keyframes sonarping{
-    0%{transform:scale(0.72);opacity:0.6;}
-    100%{transform:scale(1.18);opacity:0;}
-  }
-  .sonar-core{
-    position:relative;z-index:2;
-    width:40%;height:40%;border-radius:50%;border:none;cursor:pointer;padding:0;
-    background:radial-gradient(circle at 35% 30%, var(--accent-soft), var(--accent) 70%);
-    box-shadow:0 0 34px color-mix(in srgb, var(--accent) 55%, transparent);
-    display:flex;align-items:center;justify-content:center;
-    color:var(--accent-ink);
-    transition:transform 0.15s ease;
-  }
-  .sonar-core:hover{transform:scale(1.04);}
-  .sonar-core svg{width:36%;height:36%;}
-
-  .hero-copy .eyebrow{margin-bottom:10px;}
-  .kichwa-line{
-    font-style:italic;color:var(--accent);
-    margin-top:-4px;margin-bottom:16px;
-  }
-  .hero p.lede{
-    color:var(--muted);font-size:1.02rem;line-height:1.6;
-    max-width:46ch;margin:0 0 24px;
-  }
-  @media (max-width:720px){ .hero p.lede{margin-left:auto;margin-right:auto;} }
-
-  .tune-btn{
-    display:inline-flex;align-items:center;gap:10px;
-    background:var(--accent);color:var(--accent-ink);
-    border:none;border-radius:999px;
-    padding:14px 26px;font-size:1rem;font-weight:700;
-    font-family:'Figtree',sans-serif;cursor:pointer;
-    box-shadow:0 14px 30px -12px color-mix(in srgb, var(--accent) 55%, transparent);
-    transition:transform 0.15s ease, box-shadow 0.15s ease;
-  }
-  .tune-btn:hover{transform:translateY(-1px);box-shadow:0 18px 34px -12px color-mix(in srgb, var(--accent) 65%, transparent);}
-  .tune-btn:active{transform:translateY(0);}
-  .tune-btn svg{width:18px;height:18px;}
-
-  /* ---------- now playing card ---------- */
-  .card{
-    background:var(--surface);
-    border:1px solid var(--line);
-    border-radius:20px;
-    box-shadow:var(--shadow);
-  }
-  .nowplaying{
-    padding:clamp(20px,4vw,30px);
-  }
-
-  .np-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap;}
-  .freq-badge{
-    font-size:0.78rem;font-weight:600;color:var(--muted);
-    background:var(--surface-2);border:1px solid var(--line);
-    padding:5px 13px;border-radius:999px;
-  }
-
-  .waveform{display:flex;align-items:flex-end;gap:3px;height:38px;margin:14px 0;}
-  .waveform i{
-    flex:1;min-width:2px;max-width:6px;border-radius:2px;
-    background:var(--surface-2);transform-origin:bottom center;
-  }
-  .waveform.playing i{
-    background:var(--accent);
-    animation-name:wavebar;animation-timing-function:ease-in-out;animation-iteration-count:infinite;
-  }
-  @keyframes wavebar{0%,100%{transform:scaleY(0.45);}50%{transform:scaleY(1);}}
-
-  .np-title{font-size:clamp(1.15rem,2.6vw,1.5rem);font-weight:700;margin:0 0 4px;}
-  .np-sub{color:var(--muted);font-size:0.86rem;margin:0 0 14px;}
-  .progress-row{display:flex;align-items:center;gap:10px;}
-  .progress-track{
-    flex:1;height:6px;border-radius:999px;background:var(--surface-2);
-    overflow:hidden;
-  }
-  .progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--rose));border-radius:999px;}
-  .time-mono{font-size:0.76rem;color:var(--muted-dim);min-width:42px;}
-  .time-mono.right{text-align:right;}
-
-  /* ---------- stripe divider ---------- */
-  .stripe{height:7px;display:flex;margin:clamp(28px,5vw,40px) 0;}
-  .stripe i{flex:1;}
-
-  /* ---------- schedule ---------- */
-  .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap;}
-  .section-head h2{font-size:clamp(1.5rem,4vw,2rem);margin:4px 0 0;}
-  .section-head .eyebrow{margin:0;}
-
-  .track-list{border-top:1px solid var(--line);}
-  .track-row{
-    display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;
-    padding:13px 4px;border-bottom:1px solid var(--line);
-  }
-  .track-row:first-child{border-top:none;}
-  .track-row.current{
-    background:linear-gradient(90deg, color-mix(in srgb, var(--accent) 12%, transparent), transparent);
-    border-radius:10px;
-    margin:0 -4px;padding-left:8px;padding-right:8px;
-  }
-  .t-num{color:var(--muted-dim);font-size:0.86rem;}
-  .track-row.current .t-num{color:var(--accent);}
-  .t-title{
-    font-size:0.95rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
-  }
-  .t-time{font-size:0.82rem;color:var(--muted);white-space:nowrap;}
-
-  /* ---------- about ---------- */
-  .nosotros-wrap{padding:clamp(30px,5vw,46px) 0 clamp(50px,7vw,70px);}
-  .tabs{display:flex;gap:10px;margin:0 0 26px;flex-wrap:wrap;}
-  .tab-btn{
-    padding:9px 18px;border-radius:999px;cursor:pointer;
-    border:1px solid var(--line-strong);background:transparent;color:var(--muted);
-    font-family:'Figtree',sans-serif;font-weight:600;font-size:0.84rem;
-    transition:color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
-  }
-  .tab-btn:hover{color:var(--ink);border-color:var(--accent);}
-  .tab-btn.active{background:var(--accent);color:var(--accent-ink);border-color:transparent;}
-  .about{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(24px,5vw,50px);}
-  @media (max-width:720px){ .about{grid-template-columns:1fr;} }
-  .about h2{font-size:clamp(1.4rem,3.4vw,1.9rem);margin:6px 0 14px;}
-  .about p{color:var(--muted);line-height:1.68;font-size:0.96rem;margin:0 0 12px;}
-  .stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;align-content:start;}
-  .stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;}
-  .stat .num{font-family:'Big Shoulders Display';font-weight:800;font-size:1.9rem;color:var(--accent);line-height:1;}
-  .stat .lbl{font-size:0.74rem;color:var(--muted);letter-spacing:0.04em;margin-top:4px;}
-
-  /* ---------- buzon ---------- */
-  .buzon{
-    padding:clamp(10px,3vw,20px) 0 clamp(50px,7vw,70px);
-    max-width:56ch;
-  }
-  .buzon h2{font-size:clamp(1.4rem,3.4vw,1.9rem);margin:6px 0 14px;}
-  .buzon p{color:var(--muted);line-height:1.68;font-size:0.96rem;margin:0 0 20px;}
-  .buzon .tune-btn{box-shadow:none;}
-  .buzon .tune-btn svg{width:18px;height:18px;}
-
-  footer.sitefoot{
-    border-top:1px solid var(--line);
-    padding:22px 0 100px;
-    color:var(--muted-dim);font-size:0.8rem;
-  }
-  footer.sitefoot a{color:var(--muted);}
-
-  /* ---------- fixed transport bar ---------- */
-  .transport{
-    position:fixed;left:0;right:0;bottom:0;z-index:30;
-    background:color-mix(in srgb, var(--surface) 92%, transparent);
-    backdrop-filter:blur(14px);
-    border-top:1px solid var(--line-strong);
-    padding:10px clamp(14px,4vw,32px);
-    padding-bottom:max(10px, env(safe-area-inset-bottom));
-  }
-  .transport-inner{
-    max-width:980px;margin:0 auto;
-    display:grid;grid-template-columns:auto 1fr auto auto;gap:16px;align-items:center;
-  }
-  @media (max-width:640px){ .transport-inner{grid-template-columns:auto 1fr auto;} .vol-wrap{display:none;} }
-
-  .play-toggle{
-    width:42px;height:42px;border-radius:50%;border:none;cursor:pointer;
-    background:var(--accent);color:var(--accent-ink);
-    display:flex;align-items:center;justify-content:center;flex-shrink:0;
-  }
-  .play-toggle svg{width:18px;height:18px;}
-  .transport-meta{min-width:0;}
-  .transport-meta .tt{font-size:0.88rem;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-  .transport-meta .ts{font-size:0.72rem;color:var(--muted-dim);}
-  .transport-meta .mini-progress{height:3px;background:var(--surface-2);border-radius:999px;margin-top:6px;overflow:hidden;}
-  .transport-meta .mini-progress i{display:block;height:100%;width:0%;background:var(--accent);}
-
-  .vol-wrap{display:flex;align-items:center;gap:8px;color:var(--muted);}
-  .vol-wrap svg{width:16px;height:16px;flex-shrink:0;}
-  input[type="range"]{
-    -webkit-appearance:none;appearance:none;width:90px;height:4px;
-    background:var(--surface-2);border-radius:999px;outline:none;
-  }
-  input[type="range"]::-webkit-slider-thumb{
-    -webkit-appearance:none;width:13px;height:13px;border-radius:50%;
-    background:var(--accent);cursor:pointer;border:2px solid var(--bg);
-  }
-  input[type="range"]::-moz-range-thumb{
-    width:13px;height:13px;border-radius:50%;background:var(--accent);border:2px solid var(--bg);cursor:pointer;
-  }
-
-  .skiptxt{font-size:0.7rem;color:var(--muted-dim);}
-
-  .whatsapp-float{
-    position:fixed;right:18px;bottom:calc(90px + env(safe-area-inset-bottom));
-    z-index:31;width:52px;height:52px;border-radius:50%;
-    background:#25D366;color:#fff;
-    display:flex;align-items:center;justify-content:center;
-    box-shadow:0 10px 24px -8px rgba(0,0,0,0.5);
-    transition:transform 0.15s ease;
-  }
-  .whatsapp-float:hover{transform:scale(1.06);}
-  .whatsapp-float svg{width:28px;height:28px;}
-
-  @media (prefers-reduced-motion: reduce){
-    .sonar-wrap.active .sonar-ring, .waveform.playing i, .live-chip.on .live-dot{animation:none!important;}
-  }
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header class="topbar">
   <div class="topbar-inner">
-    <div class="brand">
+    <a class="brand" href="index.html">
       <span class="display">Kausay Radio</span>
       <span class="tagline">by Rene Masaquiza</span>
-    </div>
+    </a>
     <nav class="topnav">
-      <a href="#inicio">Inicio</a>
-      <a href="#nosotros">Nosotros</a>
-      <a href="#buzon">Buzón</a>
+      <a href="index.html" class="active">Inicio</a>
+      <a href="nosotros.html">Nosotros</a>
+      <a href="buzon.html">Buzón</a>
     </nav>
     <div class="stats-pill">
       <button class="theme-toggle" id="themeToggle" type="button">
@@ -463,60 +100,6 @@
     </div>
   </section>
 
-  <section class="nosotros-wrap" id="nosotros">
-    <div class="section-head">
-      <div>
-        <p class="eyebrow">Nosotros</p>
-        <h2 class="display">Raíces y gente</h2>
-      </div>
-    </div>
-
-    <div class="tabs" role="tablist">
-      <button class="tab-btn active" type="button" role="tab" data-panel="kausay">Kausay</button>
-      <button class="tab-btn" type="button" role="tab" data-panel="salasaca">Pueblo Salasaca</button>
-    </div>
-
-    <div class="about tab-panel" data-panel-content="kausay">
-      <div>
-        <p class="eyebrow">Raíces</p>
-        <h2 class="display" style="text-transform:none;letter-spacing:normal;">Kausay: la palabra kichwa para &ldquo;vida&rdquo;</h2>
-        <p>En la cosmovisión andina, <em style="font-style:normal;color:var(--accent);">kausay</em> no es solo existir: es vivir en equilibrio con la Pachamama, la comunidad y la música que acompaña cada siembra, cada cosecha y cada fiesta. El sonido de la zampoña, el charango, la quena y el bombo ha marcado ese ritmo durante generaciones.</p>
-        <p>Esta rotación reúne sanjuanitos, albazos, yaravíes y otras piezas del folclor andino &mdash; de Ecuador y de toda la región &mdash; para que ese sonido siga vivo, sonando sin parar, para quien quiera escucharlo.</p>
-      </div>
-      <div class="stat-grid">
-        <div class="stat"><div class="num mono" id="statTracks">203</div><div class="lbl">canciones en rotación</div></div>
-        <div class="stat"><div class="num mono" id="statHours">16h</div><div class="lbl">de ciclo continuo</div></div>
-        <div class="stat"><div class="num mono">128k</div><div class="lbl">bitrate mp3</div></div>
-        <div class="stat"><div class="num mono">∞</div><div class="lbl">repeticiones del ciclo</div></div>
-      </div>
-    </div>
-
-    <div class="about tab-panel" data-panel-content="salasaca" hidden>
-      <div>
-        <p class="eyebrow">Dedicado a</p>
-        <h2 class="display" style="text-transform:none;letter-spacing:normal;">El pueblo Salasaca</h2>
-        <p>El pueblo Salasaca vive en 17 comunidades del cantón Pelileo, en Tungurahua, y es uno de los pueblos kichwa de la Sierra ecuatoriana. Música y fiesta van de la mano en su calendario: las fiestas de Caporales marcan la primera cosecha, Corpus Christi la gran cosecha y los Pendoneros y Capitán acompañan la siembra, todas al son del pingullo y el bombo &mdash; y en junio, el Inti Raymi reúne danzas y rituales colectivos durante varios días.</p>
-        <p>Se les reconoce por su vestimenta &mdash; camisa y pantalón blanco de lienzo, poncho negro largo y angosto, sombrero de lana blanco con cinta roja o verde &mdash; y por sus tapices tejidos a mano en telares, teñidos con cochinilla, índigo y nogal, que cuentan su historia hilo a hilo. Esta sección de Kausay Radio es un pequeño homenaje a esa identidad que sigue viva.</p>
-      </div>
-      <div class="stat-grid">
-        <div class="stat"><div class="num mono">~12,000</div><div class="lbl">habitantes</div></div>
-        <div class="stat"><div class="num mono">17</div><div class="lbl">comunidades</div></div>
-        <div class="stat"><div class="num mono">Kichwa</div><div class="lbl">idioma vivo</div></div>
-        <div class="stat"><div class="num mono">Tapices</div><div class="lbl">tejidos en telar</div></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="buzon" id="buzon">
-    <p class="eyebrow">Buzón</p>
-    <h2 class="display" style="text-transform:none;letter-spacing:normal;">¿Quieres escribirnos?</h2>
-    <p>Pedidos de canciones, saludos o comentarios sobre la radio &mdash; escríbenos directo por WhatsApp y te respondemos lo antes posible.</p>
-    <a class="tune-btn" href="https://wa.me/593994785663" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.76-1.66-2.06-.17-.3-.02-.46.13-.61.14-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.6-.91-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.87 1.22 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.35.19 1.86.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.85.5 3.57 1.38 5.05L2 22l5.2-1.46a9.86 9.86 0 004.84 1.3h.01c5.46 0 9.9-4.45 9.9-9.91C21.96 6.45 17.5 2 12.04 2zm0 17.9h-.01a8.3 8.3 0 01-4.24-1.16l-.3-.18-3.12.87.84-3.04-.2-.31a8.26 8.26 0 01-1.27-4.17c0-4.59 3.74-8.33 8.32-8.33 2.22 0 4.3.87 5.88 2.45a8.26 8.26 0 012.44 5.87c0 4.59-3.74 8.33-8.34 8.33z"/></svg>
-      <span>Escribir por WhatsApp</span>
-    </a>
-  </section>
-
 </main>
 
 <footer class="sitefoot">
@@ -525,7 +108,7 @@
   </div>
 </footer>
 
-<a class="whatsapp-float" href="https://wa.me/593994785663" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+<a class="whatsapp-float above-transport" href="https://wa.me/593994785663" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.76-1.66-2.06-.17-.3-.02-.46.13-.61.14-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.6-.91-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.87 1.22 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.35.19 1.86.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.85.5 3.57 1.38 5.05L2 22l5.2-1.46a9.86 9.86 0 004.84 1.3h.01c5.46 0 9.9-4.45 9.9-9.91C21.96 6.45 17.5 2 12.04 2zm0 17.9h-.01a8.3 8.3 0 01-4.24-1.16l-.3-.18-3.12.87.84-3.04-.2-.31a8.26 8.26 0 01-1.27-4.17c0-4.59 3.74-8.33 8.32-8.33 2.22 0 4.3.87 5.88 2.45a8.26 8.26 0 012.44 5.87c0 4.59-3.74 8.33-8.34 8.33z"/></svg>
 </a>
 
@@ -549,6 +132,7 @@
 
 <audio id="player" preload="auto"></audio>
 
+<script src="common.js"></script>
 <script>
 (function(){
   "use strict";
@@ -578,36 +162,6 @@
 
   var ICON_PLAY = '<path d="M8 5v14l11-7z"/>';
   var ICON_PAUSE = '<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>';
-  var ICON_SUN = '<path d="M12 7a5 5 0 100 10 5 5 0 000-10zm0-5a1 1 0 011 1v2a1 1 0 11-2 0V3a1 1 0 011-1zm0 18a1 1 0 011 1v2a1 1 0 11-2 0v-2a1 1 0 011-1zM4.22 4.22a1 1 0 011.41 0l1.42 1.42a1 1 0 11-1.42 1.41L4.22 5.64a1 1 0 010-1.42zm12.73 12.73a1 1 0 011.41 0l1.42 1.41a1 1 0 11-1.42 1.42l-1.41-1.42a1 1 0 010-1.41zM1 12a1 1 0 011-1h2a1 1 0 110 2H2a1 1 0 01-1-1zm18 0a1 1 0 011-1h2a1 1 0 110 2h-2a1 1 0 01-1-1zM4.22 19.78a1 1 0 010-1.41l1.42-1.42a1 1 0 111.41 1.42l-1.41 1.41a1 1 0 01-1.42 0zM16.95 4.22a1 1 0 010 1.41l-1.41 1.42a1 1 0 11-1.42-1.41l1.42-1.42a1 1 0 011.41 0z"/>';
-  var ICON_MOON = '<path d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/>';
-
-  var themeToggle = document.getElementById('themeToggle');
-  var themeIcon = document.getElementById('themeIcon');
-  var themeLabel = document.getElementById('themeLabel');
-
-  function applyTheme(theme){
-    if (theme === 'light'){
-      document.documentElement.setAttribute('data-theme','light');
-      themeIcon.innerHTML = ICON_MOON;
-      themeLabel.textContent = 'Modo oscuro';
-    } else {
-      document.documentElement.removeAttribute('data-theme');
-      themeIcon.innerHTML = ICON_SUN;
-      themeLabel.textContent = 'Modo claro';
-    }
-  }
-
-  (function initTheme(){
-    var saved = null;
-    try{ saved = localStorage.getItem('kausay-theme'); }catch(e){}
-    applyTheme(saved === 'light' ? 'light' : 'dark');
-  })();
-
-  themeToggle.addEventListener('click', function(){
-    var next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-    applyTheme(next);
-    try{ localStorage.setItem('kausay-theme', next); }catch(e){}
-  });
 
   function fmtTime(sec){
     sec = Math.max(0, Math.floor(sec || 0));
@@ -842,9 +396,7 @@
       state.cumulative = built.cum;
       state.totalSeconds = built.total;
 
-      document.getElementById('statTracks').textContent = data.length;
       var hours = (built.total/3600);
-      document.getElementById('statHours').textContent = (hours < 10 ? hours.toFixed(1) : Math.round(hours)) + 'h';
       document.getElementById('cycleInfo').textContent = 'ciclo de ' + Math.round(hours) + 'h';
 
       var ps = getPlaybackState(Date.now());
@@ -858,17 +410,6 @@
     });
 
   buildWaveform();
-
-  // ---- pestanas de "Nosotros" ----
-  var tabBtns = document.querySelectorAll('.tab-btn');
-  var tabPanels = document.querySelectorAll('[data-panel-content]');
-  tabBtns.forEach(function(btn){
-    btn.addEventListener('click', function(){
-      var target = btn.getAttribute('data-panel');
-      tabBtns.forEach(function(b){ b.classList.toggle('active', b === btn); });
-      tabPanels.forEach(function(p){ p.hidden = p.getAttribute('data-panel-content') !== target; });
-    });
-  });
 })();
 </script>
 

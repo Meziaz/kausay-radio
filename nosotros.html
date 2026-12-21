@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nosotros &middot; Kausay Radio</title>
+<meta name="description" content="Qué es Kausay Radio y a quién está dedicada: el concepto de Sumak Kawsay y el pueblo Salasaca.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%2310161D'/%3E%3Ccircle cx='50' cy='50' r='34' fill='none' stroke='%235BC2C9' stroke-width='3'/%3E%3Ccircle cx='50' cy='50' r='10' fill='%235BC2C9'/%3E%3C/svg%3E">
+<script>
+  try{
+    if (localStorage.getItem('kausay-theme') === 'light') document.documentElement.setAttribute('data-theme','light');
+  }catch(e){}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Figtree:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">
+      <span class="display">Kausay Radio</span>
+      <span class="tagline">by Rene Masaquiza</span>
+    </a>
+    <nav class="topnav">
+      <a href="index.html">Inicio</a>
+      <a href="nosotros.html" class="active">Nosotros</a>
+      <a href="buzon.html">Buzón</a>
+    </nav>
+    <div class="stats-pill">
+      <button class="theme-toggle" id="themeToggle" type="button">
+        <svg id="themeIcon" viewBox="0 0 24 24" fill="currentColor"></svg>
+        <span id="themeLabel">Modo claro</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="page-head">
+    <p class="eyebrow">Nosotros</p>
+    <h1 class="display">Raíces y gente</h1>
+  </div>
+
+  <section class="nosotros-wrap">
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" type="button" role="tab" data-panel="kausay">Kausay</button>
+      <button class="tab-btn" type="button" role="tab" data-panel="salasaca">Pueblo Salasaca</button>
+    </div>
+
+    <div class="about tab-panel" data-panel-content="kausay">
+      <div>
+        <p class="eyebrow">Raíces</p>
+        <h2 class="display" style="text-transform:none;letter-spacing:normal;">Kausay: la palabra kichwa para &ldquo;vida&rdquo;</h2>
+        <p>En la cosmovisión andina, <em style="font-style:normal;color:var(--accent);">kausay</em> no es solo existir: es vivir en equilibrio con la Pachamama, la comunidad y la música que acompaña cada siembra, cada cosecha y cada fiesta. El sonido de la zampoña, el charango, la quena y el bombo ha marcado ese ritmo durante generaciones.</p>
+        <p>Esta rotación reúne sanjuanitos, albazos, yaravíes y otras piezas del folclor andino &mdash; de Ecuador y de toda la región &mdash; para que ese sonido siga vivo, sonando sin parar, para quien quiera escucharlo.</p>
+      </div>
+      <div class="stat-grid">
+        <div class="stat"><div class="num mono">203</div><div class="lbl">canciones en rotación</div></div>
+        <div class="stat"><div class="num mono">16h</div><div class="lbl">de ciclo continuo</div></div>
+        <div class="stat"><div class="num mono">128k</div><div class="lbl">bitrate mp3</div></div>
+        <div class="stat"><div class="num mono">∞</div><div class="lbl">repeticiones del ciclo</div></div>
+      </div>
+    </div>
+
+    <div class="about tab-panel" data-panel-content="salasaca" hidden>
+      <div>
+        <p class="eyebrow">Dedicado a</p>
+        <h2 class="display" style="text-transform:none;letter-spacing:normal;">El pueblo Salasaca</h2>
+        <p>El pueblo Salasaca vive en 17 comunidades del cantón Pelileo, en Tungurahua, y es uno de los pueblos kichwa de la Sierra ecuatoriana. Música y fiesta van de la mano en su calendario: las fiestas de Caporales marcan la primera cosecha, Corpus Christi la gran cosecha y los Pendoneros y Capitán acompañan la siembra, todas al son del pingullo y el bombo &mdash; y en junio, el Inti Raymi reúne danzas y rituales colectivos durante varios días.</p>
+        <p>Se les reconoce por su vestimenta &mdash; camisa y pantalón blanco de lienzo, poncho negro largo y angosto, sombrero de lana blanco con cinta roja o verde &mdash; y por sus tapices tejidos a mano en telares, teñidos con cochinilla, índigo y nogal, que cuentan su historia hilo a hilo. Esta sección de Kausay Radio es un pequeño homenaje a esa identidad que sigue viva.</p>
+      </div>
+      <div class="stat-grid">
+        <div class="stat"><div class="num mono">~12,000</div><div class="lbl">habitantes</div></div>
+        <div class="stat"><div class="num mono">17</div><div class="lbl">comunidades</div></div>
+        <div class="stat"><div class="num mono">Kichwa</div><div class="lbl">idioma vivo</div></div>
+        <div class="stat"><div class="num mono">Tapices</div><div class="lbl">tejidos en telar</div></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="sitefoot">
+  <div class="wrap">
+    Kausay Radio &middot; catálogo alojado en <a href="https://archive.org/details/radio-meziaz" target="_blank" rel="noopener">Internet Archive</a> &middot; página servida por GitHub Pages
+  </div>
+</footer>
+
+<a class="whatsapp-float" href="https://wa.me/593994785663" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.76-1.66-2.06-.17-.3-.02-.46.13-.61.14-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.6-.91-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.87 1.22 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.35.19 1.86.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.85.5 3.57 1.38 5.05L2 22l5.2-1.46a9.86 9.86 0 004.84 1.3h.01c5.46 0 9.9-4.45 9.9-9.91C21.96 6.45 17.5 2 12.04 2zm0 17.9h-.01a8.3 8.3 0 01-4.24-1.16l-.3-.18-3.12.87.84-3.04-.2-.31a8.26 8.26 0 01-1.27-4.17c0-4.59 3.74-8.33 8.32-8.33 2.22 0 4.3.87 5.88 2.45a8.26 8.26 0 012.44 5.87c0 4.59-3.74 8.33-8.34 8.33z"/></svg>
+</a>
+
+<script src="common.js"></script>
+</body>
+</html>
