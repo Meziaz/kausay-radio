@@ -283,6 +283,7 @@ header.topbar{
 .tab-btn.active{background:var(--accent);color:var(--accent-ink);border-color:transparent;}
 .about{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(24px,5vw,50px);}
 @media (max-width:720px){ .about{grid-template-columns:1fr;} }
+.about-single{grid-template-columns:1fr;max-width:68ch;}
 .about h2{font-size:clamp(1.4rem,3.4vw,1.9rem);margin:6px 0 14px;}
 .about p{color:var(--muted);line-height:1.68;font-size:0.96rem;margin:0 0 12px;}
 .stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;align-content:start;}
