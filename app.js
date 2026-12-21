@@ -26,6 +26,13 @@
     applyTheme(saved === 'light' ? 'light' : 'dark');
   })();
 
+  document.addEventListener('click', function(e){
+    if (!e.target.closest('#themeToggle')) return;
+    var next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    applyTheme(next);
+    try{ localStorage.setItem('kausay-theme', next); }catch(err){}
+  });
+
   /* =========================================================
      REPRODUCTOR (persiste entre paginas: audio, estado y
      elementos de la barra de transporte viven fuera de <main>,
