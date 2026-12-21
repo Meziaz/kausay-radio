@@ -80,6 +80,24 @@
         <div class="stat"><div class="num mono">Tapices</div><div class="lbl">tejidos en telar</div></div>
       </div>
     </div>
+
+    <div class="gallery-wrap tab-panel" data-panel-content="salasaca" hidden>
+      <p class="eyebrow">En imágenes</p>
+      <h2 class="display" style="text-transform:none;letter-spacing:normal;font-size:1.2rem;margin:4px 0 16px;">Fiestas y comparsas del pueblo Salasaca</h2>
+      <div class="gallery">
+        <div class="gallery-track" id="galleryTrack">
+          <figure class="gallery-slide"><img src="images/salasaca/salasaca-01.jpg" alt="Comparsa con pingullo y bombo en una fiesta salasaca" loading="lazy"><figcaption>Comparsa con pingullo y bombo</figcaption></figure>
+          <figure class="gallery-slide"><img src="images/salasaca/salasaca-02.jpg" alt="Vestimenta ceremonial de las fiestas salasacas" loading="lazy"><figcaption>Vestimenta ceremonial de fiesta</figcaption></figure>
+          <figure class="gallery-slide"><img src="images/salasaca/salasaca-03.jpg" alt="Músicos recorriendo las calles durante la fiesta" loading="lazy"><figcaption>Músicos en desfile por las calles</figcaption></figure>
+          <figure class="gallery-slide"><img src="images/salasaca/salasaca-04.jpg" alt="Comunidad salasaca reunida en una celebración" loading="lazy"><figcaption>La comunidad reunida</figcaption></figure>
+          <figure class="gallery-slide"><img src="images/salasaca/salasaca-05.jpg" alt="Monumento al hombre salasaca" loading="lazy"><figcaption>Monumento al hombre salasaca</figcaption></figure>
+          <figure class="gallery-slide"><img src="images/salasaca/salasaca-06.jpg" alt="Representación de la vida tradicional salasaca" loading="lazy"><figcaption>Vida tradicional representada</figcaption></figure>
+          <figure class="gallery-slide"><img src="images/salasaca/salasaca-07.jpg" alt="Comparsa de pingulleros y bomberos en desfile" loading="lazy"><figcaption>Comparsa en desfile</figcaption></figure>
+        </div>
+        <button class="gallery-nav prev" id="galPrev" type="button" aria-label="Foto anterior">&#10094;</button>
+        <button class="gallery-nav next" id="galNext" type="button" aria-label="Foto siguiente">&#10095;</button>
+      </div>
+    </div>
   </section>
 
 </main>
@@ -95,5 +113,21 @@
 </a>
 
 <script src="common.js"></script>
+<script>
+(function(){
+  "use strict";
+  var track = document.getElementById('galleryTrack');
+  var prev = document.getElementById('galPrev');
+  var next = document.getElementById('galNext');
+  if (!track || !prev || !next) return;
+  function step(dir){
+    var slide = track.querySelector('.gallery-slide');
+    var amount = slide ? slide.getBoundingClientRect().width + 14 : 300;
+    track.scrollBy({ left: dir * amount, behavior: 'smooth' });
+  }
+  prev.addEventListener('click', function(){ step(-1); });
+  next.addEventListener('click', function(){ step(1); });
+})();
+</script>
 </body>
 </html>
