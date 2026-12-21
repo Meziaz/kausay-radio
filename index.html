@@ -591,6 +591,41 @@
     document.getElementById('npTitle').textContent = track.title;
     document.getElementById('barTitle').textContent = track.title;
     document.getElementById('npTotal').textContent = fmtTime(track.duration);
+    updateMediaSession(track);
+  }
+
+  // ---- Media Session: notificacion/controles del sistema (ayuda a sobrevivir en segundo plano) ----
+  function updateMediaSession(track){
+    if (!('mediaSession' in navigator)) return;
+    try{
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: track.title,
+        artist: 'Kausay Radio',
+        album: 'Folclor andino en vivo'
+      });
+      navigator.mediaSession.setActionHandler('play', function(){ attemptPlay(); });
+      navigator.mediaSession.setActionHandler('pause', function(){ audio.pause(); });
+    }catch(e){}
+  }
+
+  function setMediaSessionState(s){
+    if ('mediaSession' in navigator){
+      try{ navigator.mediaSession.playbackState = s; }catch(e){}
+    }
+  }
+
+  // Intenta reproducir; si el navegador bloquea el autoplay (comun en Brave al
+  // avanzar de pista sin un toque directo), vuelve a mostrar el boton para que
+  // un solo toque reanude.
+  function attemptPlay(){
+    var p = audio.play();
+    if (p && p.catch){
+      p.catch(function(){
+        tuneBtn.hidden = false;
+        tuneBtn.disabled = false;
+        tuneBtnLabel.textContent = 'Reanudar';
+      });
+    }
   }
 
   function renderSchedule(){
@@ -635,9 +670,10 @@
   // ---- reproducción sincronizada ----
   function playFromClock(seekTolerant){
     var ps = getPlaybackState(Date.now());
-    if (!ps) return;
+    if (!ps) return false;
     var track = state.playlist[ps.index];
-    if (state.currentIndex !== ps.index){
+    var trackChanged = state.currentIndex !== ps.index;
+    if (trackChanged){
       state.currentIndex = ps.index;
       renderNowPlaying(track);
       audio.src = track.url;
@@ -645,13 +681,14 @@
       audio.addEventListener('loadedmetadata', function onMeta(){
         audio.removeEventListener('loadedmetadata', onMeta);
         try{ audio.currentTime = Math.min(target, Math.max(0, audio.duration - 0.5)); }catch(e){}
-        audio.play().catch(function(){});
+        attemptPlay();
       });
       audio.load();
     } else if (seekTolerant && Math.abs(audio.currentTime - ps.offset) > 2.5){
       audio.currentTime = ps.offset;
     }
     renderSchedule();
+    return trackChanged;
   }
 
   function startResyncLoop(){
@@ -665,15 +702,27 @@
     setTimeout(function(){ playFromClock(false); }, 1500);
   });
   audio.addEventListener('timeupdate', tickProgress);
-  audio.addEventListener('play', function(){ state.isPlaying = true; setLiveUI(true); });
-  audio.addEventListener('pause', function(){ state.isPlaying = false; setLiveUI(false); });
+  audio.addEventListener('play', function(){ state.isPlaying = true; setLiveUI(true); setMediaSessionState('playing'); });
+  audio.addEventListener('pause', function(){ state.isPlaying = false; setLiveUI(false); setMediaSessionState('paused'); });
+
+  // Al volver de segundo plano (el movil pudo haber congelado la pestaña),
+  // resincroniza de inmediato en vez de esperar al siguiente ciclo de 20s.
+  document.addEventListener('visibilitychange', function(){
+    if (document.visibilityState === 'visible' && state.playlist.length && tuneBtn.hidden){
+      var trackChanged = playFromClock(true);
+      if (!trackChanged && audio.paused) attemptPlay();
+    }
+  });
 
   function startStation(){
     tuneBtn.disabled = true;
     audio.volume = parseFloat(volSlider.value);
-    playFromClock(false);
+    var trackChanged = playFromClock(true);
+    if (!trackChanged && audio.paused) attemptPlay();
     startResyncLoop();
     tuneBtn.hidden = true;
+    tuneBtn.disabled = false;
+    tuneBtnLabel.textContent = 'Sintonizar';
   }
 
   tuneBtn.addEventListener('click', startStation);
@@ -682,7 +731,7 @@
     if (!state.playlist.length) return;
     if (audio.paused){
       if (!audio.src) { startStation(); return; }
-      audio.play().catch(function(){});
+      attemptPlay();
     } else {
       audio.pause();
     }
