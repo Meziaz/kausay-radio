@@ -334,6 +334,13 @@ header.topbar{
 .form-status.ok{background:color-mix(in srgb, var(--accent) 16%, transparent);color:var(--accent);}
 .form-status.err{background:color-mix(in srgb, var(--rose) 16%, transparent);color:var(--rose);}
 
+/* ---------- map embed ---------- */
+.map-wrap{
+  border-radius:14px;overflow:hidden;border:1px solid var(--line);
+  height:320px;background:var(--surface);
+}
+.map-wrap iframe{width:100%;height:100%;border:0;display:block;}
+
 /* ---------- image gallery slider ---------- */
 .gallery-wrap{border-top:1px solid var(--line);padding-top:clamp(26px,4vw,38px);margin-top:10px;}
 .gallery{position:relative;}
