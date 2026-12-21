@@ -214,24 +214,25 @@
   }
   .nowplaying{
     padding:clamp(20px,4vw,30px);
-    display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;
   }
-  @media (max-width:560px){ .nowplaying{grid-template-columns:1fr;text-align:center;} }
 
-  .eq{display:flex;align-items:flex-end;gap:4px;height:34px;width:34px;justify-content:center;}
-  .eq span{
-    width:4px;background:var(--accent);border-radius:2px;height:20%;
-    transition:height 0.2s ease;
+  .np-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap;}
+  .freq-badge{
+    font-size:0.78rem;font-weight:600;color:var(--muted);
+    background:var(--surface-2);border:1px solid var(--line);
+    padding:5px 13px;border-radius:999px;
   }
-  .eq.playing span{animation:eqbar 0.9s ease-in-out infinite;}
-  .eq span:nth-child(1){animation-delay:0s;}
-  .eq span:nth-child(2){animation-delay:0.15s;}
-  .eq span:nth-child(3){animation-delay:0.3s;}
-  .eq span:nth-child(4){animation-delay:0.45s;}
-  @keyframes eqbar{
-    0%,100%{height:18%;}
-    50%{height:90%;}
+
+  .waveform{display:flex;align-items:flex-end;gap:3px;height:38px;margin:14px 0;}
+  .waveform i{
+    flex:1;min-width:2px;max-width:6px;border-radius:2px;
+    background:var(--surface-2);transform-origin:bottom center;
   }
+  .waveform.playing i{
+    background:var(--accent);
+    animation-name:wavebar;animation-timing-function:ease-in-out;animation-iteration-count:infinite;
+  }
+  @keyframes wavebar{0%,100%{transform:scaleY(0.45);}50%{transform:scaleY(1);}}
 
   .np-title{font-size:clamp(1.15rem,2.6vw,1.5rem);font-weight:700;margin:0 0 4px;}
   .np-sub{color:var(--muted);font-size:0.86rem;margin:0 0 14px;}
@@ -343,7 +344,7 @@
   .whatsapp-float svg{width:28px;height:28px;}
 
   @media (prefers-reduced-motion: reduce){
-    .sonar-wrap.active .sonar-ring, .eq.playing span, .live-chip.on .live-dot{animation:none!important;}
+    .sonar-wrap.active .sonar-ring, .waveform.playing i, .live-chip.on .live-dot{animation:none!important;}
   }
 </style>
 </head>
@@ -389,10 +390,14 @@
   </section>
 
   <div class="card nowplaying">
-    <div class="eq" id="eq"><span></span><span></span><span></span><span></span></div>
+    <div class="np-top">
+      <span class="live-chip" id="liveChip3"><span class="live-dot"></span><span id="liveChipLabel3">FUERA DE AIRE</span></span>
+      <span class="freq-badge mono">91.5 FM</span>
+    </div>
     <div style="min-width:0;">
       <p class="np-sub" id="npLabel">AHORA SUENA</p>
       <p class="np-title" id="npTitle">Cargando programación&hellip;</p>
+      <div class="waveform" id="waveform"></div>
       <div class="progress-row">
         <span class="time-mono mono" id="npElapsed">00:00</span>
         <div class="progress-track"><div class="progress-fill" id="npProgress"></div></div>
@@ -494,7 +499,7 @@
   var sonarWrap = document.getElementById('sonarWrap');
   var sonarCore = document.getElementById('sonarCore');
   var sonarIcon = document.getElementById('sonarIcon');
-  var eq = document.getElementById('eq');
+  var waveform = document.getElementById('waveform');
 
   var ICON_PLAY = '<path d="M8 5v14l11-7z"/>';
   var ICON_PAUSE = '<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>';
@@ -565,15 +570,28 @@
     return {index: idx, offset: offset};
   }
 
+  // ---- UI: forma de onda decorativa ----
+  function buildWaveform(){
+    var n = 40, html = '';
+    for (var i=0;i<n;i++){
+      var base = 20 + Math.random()*35;
+      var dur = (0.6 + Math.random()*0.9).toFixed(2);
+      var delay = (-(Math.random()*1.4)).toFixed(2);
+      html += '<i style="height:'+base.toFixed(0)+'%;animation-duration:'+dur+'s;animation-delay:'+delay+'s;"></i>';
+    }
+    waveform.innerHTML = html;
+  }
+
   // ---- UI updates ----
   function setLiveUI(on){
-    ['liveChip','liveChip2'].forEach(function(id){
+    ['liveChip','liveChip2','liveChip3'].forEach(function(id){
       var el = document.getElementById(id);
       if (on) el.classList.add('on'); else el.classList.remove('on');
     });
     document.getElementById('liveChipLabel').textContent = on ? 'EN VIVO' : 'FUERA DE AIRE';
     document.getElementById('liveChipLabel2').textContent = on ? 'EN VIVO' : 'OFFLINE';
-    eq.classList.toggle('playing', on);
+    document.getElementById('liveChipLabel3').textContent = on ? 'AL AIRE AHORA' : 'FUERA DE AIRE';
+    waveform.classList.toggle('playing', on);
     sonarWrap.classList.toggle('active', on);
     playIcon.innerHTML = on ? ICON_PAUSE : ICON_PLAY;
     sonarIcon.innerHTML = on ? ICON_PAUSE : ICON_PLAY;
@@ -763,6 +781,8 @@
       document.getElementById('npTitle').textContent = 'No se pudo cargar playlist.json';
       document.getElementById('trackList').innerHTML = '<div class="track-row"><span class="t-num mono">!</span><span class="t-title">Error: '+escapeHtml(String(err))+'</span><span class="t-time mono"></span></div>';
     });
+
+  buildWaveform();
 })();
 </script>
 
