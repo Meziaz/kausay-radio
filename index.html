@@ -146,40 +146,45 @@
   }
   @media (max-width:720px){ .hero{grid-template-columns:1fr;justify-items:center;text-align:center;} }
 
-  .dial-wrap{position:relative;width:min(280px,70vw);aspect-ratio:1;}
-  .dial-ring{position:absolute;inset:0;border-radius:50%;}
-  .dial-ring.ping{
-    border:1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+  .sonar-wrap{
+    position:relative;width:min(280px,70vw);aspect-ratio:1;
+    display:flex;align-items:center;justify-content:center;
+    margin:0 auto;
+  }
+  .sonar-ring{
+    position:absolute;border-radius:50%;
+    border:1.5px solid var(--line-strong);
+  }
+  .sonar-ring.r1{width:46%;height:46%;}
+  .sonar-ring.r2{width:67%;height:67%;}
+  .sonar-ring.r3{width:88%;height:88%;}
+  .sonar-wrap.active .sonar-ring{
+    border-color:color-mix(in srgb, var(--accent) 50%, transparent);
+    animation:sonarping 3s ease-out infinite;
     opacity:0;
   }
-  .dial-ring.ping.animate{animation:ping 3.6s ease-out infinite;}
-  .dial-ring.ping.d2.animate{animation-delay:1.2s;}
-  @keyframes ping{
-    0%{transform:scale(0.72);opacity:0.55;}
-    100%{transform:scale(1.14);opacity:0;}
+  .sonar-wrap.active .sonar-ring.r2{animation-delay:1s;}
+  .sonar-wrap.active .sonar-ring.r3{animation-delay:2s;}
+  @keyframes sonarping{
+    0%{transform:scale(0.72);opacity:0.6;}
+    100%{transform:scale(1.18);opacity:0;}
   }
-  svg.dial{position:relative;width:100%;height:100%;display:block;}
-  .dial-tick{stroke:var(--line-strong);stroke-width:1.4;}
-  .dial-tick.major{stroke:var(--muted);stroke-width:2;}
-  .dial-needle{transform-origin:100px 100px;transition:transform 0.6s cubic-bezier(.4,1.4,.4,1);}
-  .dial-wrap.spin .dial-needle{animation:sweep 14s linear infinite;}
-  @keyframes sweep{to{transform:rotate(360deg);}}
-  .dial-core{fill:url(#coreGlow);}
-  .dial-freq{
-    position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);
-    text-align:center;white-space:nowrap;
+  .sonar-core{
+    position:relative;z-index:2;
+    width:40%;height:40%;border-radius:50%;border:none;cursor:pointer;padding:0;
+    background:radial-gradient(circle at 35% 30%, var(--accent-soft), var(--accent) 70%);
+    box-shadow:0 0 34px color-mix(in srgb, var(--accent) 55%, transparent);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--accent-ink);
+    transition:transform 0.15s ease;
   }
-  .dial-freq .num{font-size:1.5rem;color:var(--accent);font-weight:600;}
-  .dial-freq .lbl{display:block;font-size:0.64rem;color:var(--muted-dim);letter-spacing:0.16em;}
+  .sonar-core:hover{transform:scale(1.04);}
+  .sonar-core svg{width:36%;height:36%;}
 
   .hero-copy .eyebrow{margin-bottom:10px;}
   .kichwa-line{
     font-style:italic;color:var(--accent);
     margin-top:-4px;margin-bottom:16px;
-  }
-  .hero h1{
-    font-size:clamp(2.3rem,6vw,3.6rem);
-    line-height:0.92;margin:0 0 14px;
   }
   .hero p.lede{
     color:var(--muted);font-size:1.02rem;line-height:1.6;
@@ -338,7 +343,7 @@
   .whatsapp-float svg{width:28px;height:28px;}
 
   @media (prefers-reduced-motion: reduce){
-    .dial-wrap.spin .dial-needle, .dial-ring.ping.animate, .eq.playing span, .live-chip.on .live-dot{animation:none!important;}
+    .sonar-wrap.active .sonar-ring, .eq.playing span, .live-chip.on .live-dot{animation:none!important;}
   }
 </style>
 </head>
@@ -363,34 +368,18 @@
 <main class="wrap">
 
   <section class="hero">
-    <div class="dial-wrap" id="dialWrap">
-      <div class="dial-ring ping" id="ping1"></div>
-      <div class="dial-ring ping d2" id="ping2"></div>
-      <svg class="dial" viewBox="0 0 200 200" aria-hidden="true">
-        <defs>
-          <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="var(--accent-soft)"/>
-            <stop offset="100%" stop-color="var(--accent)"/>
-          </radialGradient>
-        </defs>
-        <circle cx="100" cy="100" r="92" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.5"/>
-        <circle cx="100" cy="100" r="70" fill="none" stroke="var(--line)" stroke-width="1"/>
-        <g id="tickGroup"></g>
-        <g class="dial-needle" id="needle">
-          <line x1="100" y1="100" x2="100" y2="34" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"/>
-        </g>
-        <circle class="dial-core" cx="100" cy="100" r="13"/>
-      </svg>
-      <div class="dial-freq">
-        <span class="num mono">91.5</span>
-        <span class="lbl">Dial sincronizado</span>
-      </div>
+    <div class="sonar-wrap" id="sonarWrap">
+      <div class="sonar-ring r1"></div>
+      <div class="sonar-ring r2"></div>
+      <div class="sonar-ring r3"></div>
+      <button class="sonar-core" id="sonarCore" type="button" aria-label="Reproducir">
+        <svg id="sonarIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+      </button>
     </div>
 
     <div class="hero-copy">
       <p class="eyebrow">Transmisión continua &middot; sincronizada para todos</p>
       <p class="eyebrow kichwa-line">Sumak Kawsay &mdash; vivir bien, en armonía</p>
-      <h1 class="display">La misma<br>canción,<br>a la vez.</h1>
       <p class="lede">La música de los pueblos andinos de Ecuador y de toda Latinoamérica &mdash; kichwas, quechuas, aymaras y tantas otras naciones que han llevado la zampoña, el charango y la quena de generación en generación. Kausay Radio transmite esa herencia viva, sin parar, para quien quiera escucharla.</p>
       <button class="tune-btn" id="tuneBtn" type="button">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
@@ -502,10 +491,10 @@
   var playToggle = document.getElementById('playToggle');
   var playIcon = document.getElementById('playIcon');
   var volSlider = document.getElementById('volSlider');
-  var dialWrap = document.getElementById('dialWrap');
+  var sonarWrap = document.getElementById('sonarWrap');
+  var sonarCore = document.getElementById('sonarCore');
+  var sonarIcon = document.getElementById('sonarIcon');
   var eq = document.getElementById('eq');
-  var ping1 = document.getElementById('ping1');
-  var ping2 = document.getElementById('ping2');
 
   var ICON_PLAY = '<path d="M8 5v14l11-7z"/>';
   var ICON_PAUSE = '<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>';
@@ -576,22 +565,6 @@
     return {index: idx, offset: offset};
   }
 
-  // ---- UI: dial ticks ----
-  function buildDialTicks(){
-    var g = document.getElementById('tickGroup');
-    var cx=100, cy=100, rOuter=86, rInnerMinor=78, rInnerMajor=72;
-    var html = '';
-    for (var i=0;i<48;i++){
-      var angle = (i/48) * Math.PI * 2;
-      var major = i % 4 === 0;
-      var rIn = major ? rInnerMajor : rInnerMinor;
-      var x1 = cx + rOuter*Math.cos(angle), y1 = cy + rOuter*Math.sin(angle);
-      var x2 = cx + rIn*Math.cos(angle), y2 = cy + rIn*Math.sin(angle);
-      html += '<line class="dial-tick'+(major?' major':'')+'" x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'"/>';
-    }
-    g.innerHTML = html;
-  }
-
   // ---- UI updates ----
   function setLiveUI(on){
     ['liveChip','liveChip2'].forEach(function(id){
@@ -601,10 +574,9 @@
     document.getElementById('liveChipLabel').textContent = on ? 'EN VIVO' : 'FUERA DE AIRE';
     document.getElementById('liveChipLabel2').textContent = on ? 'EN VIVO' : 'OFFLINE';
     eq.classList.toggle('playing', on);
-    dialWrap.classList.toggle('spin', on);
-    ping1.classList.toggle('animate', on);
-    ping2.classList.toggle('animate', on);
+    sonarWrap.classList.toggle('active', on);
     playIcon.innerHTML = on ? ICON_PAUSE : ICON_PLAY;
+    sonarIcon.innerHTML = on ? ICON_PAUSE : ICON_PLAY;
   }
 
   function renderNowPlaying(track){
@@ -747,7 +719,7 @@
 
   tuneBtn.addEventListener('click', startStation);
 
-  playToggle.addEventListener('click', function(){
+  function handlePlayToggle(){
     if (!state.playlist.length) return;
     if (audio.paused){
       if (!audio.src) { startStation(); return; }
@@ -755,7 +727,9 @@
     } else {
       audio.pause();
     }
-  });
+  }
+  playToggle.addEventListener('click', handlePlayToggle);
+  sonarCore.addEventListener('click', handlePlayToggle);
 
   volSlider.addEventListener('input', function(){
     audio.volume = parseFloat(volSlider.value);
@@ -789,8 +763,6 @@
       document.getElementById('npTitle').textContent = 'No se pudo cargar playlist.json';
       document.getElementById('trackList').innerHTML = '<div class="track-row"><span class="t-num mono">!</span><span class="t-title">Error: '+escapeHtml(String(err))+'</span><span class="t-time mono"></span></div>';
     });
-
-  buildDialTicks();
 })();
 </script>
 
