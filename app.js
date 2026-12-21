@@ -23,7 +23,7 @@
   (function initTheme(){
     var saved = null;
     try{ saved = localStorage.getItem('kausay-theme'); }catch(e){}
-    applyTheme(saved === 'light' ? 'light' : 'dark');
+    applyTheme(saved === 'dark' ? 'dark' : 'light');
   })();
 
   document.addEventListener('click', function(e){
