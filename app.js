@@ -111,7 +111,6 @@
     buzon_intro: { es:'Estamos para escucharte. Pedidos de canciones, saludos o comentarios sobre la radio: escríbenos y te respondemos lo antes posible.',
       ki:'Kikinta uyankapakmi kapanchik. Takikunata mañay, napaykuna, ima yuyaykunapash: killkawapay, utka kutichishunmi.' },
     lbl_ubicacion: { es:'Ubicación', ki:'Kuskaman' },
-    btn_whatsapp: { es:'Escribir por WhatsApp', ki:'WhatsApp-pi killkay' },
     form_card_title: { es:'Envíanos un mensaje', ki:'Shuk kachayta kachamupaychik' },
     lbl_nombre: { es:'Nombre', ki:'Shuti' },
     ph_nombre: { es:'Tu nombre completo', ki:'Tukuy kikinpa shutita' },
@@ -129,7 +128,7 @@
     sending: { es:'Enviando…', ki:'Kachashpa…' },
     msg_ok: { es:'✓ Mensaje enviado, ¡gracias! Te responderemos pronto.', ki:'✓ Willay kachashkami, Yupaychanimi! Utka kutichishunmi.' },
     msg_captcha_fail: { es:'La verificación no coincide. Intenta de nuevo.', ki:'Alliyachaykayka mana paktanchu. Kutin ruray.' },
-    msg_send_fail: { es:'No se pudo enviar. Prueba escribiendo por WhatsApp.', ki:'Mana kachari tukunchu. WhatsApp-pi killkashpa kamay.' },
+    msg_send_fail: { es:'No se pudo enviar. Inténtalo de nuevo más tarde.', ki:'Mana kachari tukunchu. Kutin ruray.' },
 
     footer_copyright: { es:'© 2026 Kausay Radio · Todos los derechos reservados · Salasaca, Tungurahua, Ecuador · Desarrollado por Rene Masaquiza',
       ki:'© 2026 Kausay Radio · Tukuy hayñikuna wakaychishka · Salasaca, Tungurahua, Ecuador · Rene Masaquiza rurashka' }
