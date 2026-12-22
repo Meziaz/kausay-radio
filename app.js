@@ -395,12 +395,24 @@
     if (tuneBtnLabel) tuneBtnLabel.textContent = t('tune_sintonizar');
   }
 
+  // Recuerda si el oyente quiere la radio prendida, para poder reanudar
+  // solo (sin que toque nada) cuando Android mata la pestaña en segundo
+  // plano y la vuelve a cargar de cero al desbloquear el celular.
+  function rememberPlaying(on){
+    try{ localStorage.setItem('kausay-autoplay', on ? '1' : '0'); }catch(e){}
+  }
+  function wantsAutoplay(){
+    try{ return localStorage.getItem('kausay-autoplay') === '1'; }catch(e){ return false; }
+  }
+
   function handlePlayToggle(){
     if (!state.playlist.length) return;
     if (audio.paused){
+      rememberPlaying(true);
       if (!audio.src) { startStation(); return; }
       attemptPlay();
     } else {
+      rememberPlaying(false);
       audio.pause();
     }
   }
@@ -471,6 +483,7 @@
         state.cumulative = built.cum;
         state.totalSeconds = built.total;
         paintHome();
+        if (wantsAutoplay() && audio.paused) startStation();
       })
       .catch(function(err){
         var npTitle = $id('npTitle');
