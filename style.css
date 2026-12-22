@@ -446,18 +446,6 @@ input[type="range"]::-moz-range-thumb{
 
 .skiptxt{font-size:0.7rem;color:var(--muted-dim);}
 
-.whatsapp-float{
-  position:fixed;right:18px;bottom:calc(22px + env(safe-area-inset-bottom));
-  z-index:31;width:52px;height:52px;border-radius:50%;
-  background:#25D366;color:#fff;
-  display:flex;align-items:center;justify-content:center;
-  box-shadow:0 10px 24px -8px rgba(0,0,0,0.5);
-  transition:transform 0.15s ease;
-}
-.whatsapp-float.above-transport{bottom:calc(90px + env(safe-area-inset-bottom));}
-.whatsapp-float:hover{transform:scale(1.06);}
-.whatsapp-float svg{width:28px;height:28px;}
-
 @media (prefers-reduced-motion: reduce){
   .sonar-wrap.active .sonar-ring, .waveform.playing i, .live-chip.on .live-dot{animation:none!important;}
 }
