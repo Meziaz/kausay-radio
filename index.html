@@ -25,14 +25,18 @@
       <span class="display">Kausay Radio</span>
     </a>
     <nav class="topnav">
-      <a href="index.html" class="active">Inicio</a>
-      <a href="nosotros.html">Nosotros</a>
-      <a href="buzon.html">Buzón</a>
+      <a href="index.html" class="active" data-i18n="nav_inicio">Inicio</a>
+      <a href="nosotros.html" data-i18n="nav_nosotros">Nosotros</a>
+      <a href="buzon.html" data-i18n="nav_buzon">Buzón</a>
     </nav>
     <button class="nav-toggle" id="navToggle" type="button" aria-label="Abrir menu">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
       </button>
       <div class="stats-pill">
+      <div class="lang-toggle" id="langToggle">
+        <button type="button" class="lang-btn" data-lang="es">ES</button>
+        <button type="button" class="lang-btn" data-lang="ki">KI</button>
+      </div>
       <button class="theme-toggle" id="themeToggle" type="button">
         <svg id="themeIcon" viewBox="0 0 24 24" fill="currentColor"></svg>
         <span id="themeLabel">Modo claro</span>
@@ -55,9 +59,9 @@
     </div>
 
     <div class="hero-copy">
-      <p class="eyebrow">Transmisión continua &middot; sincronizada para todos</p>
+      <p class="eyebrow" data-i18n="hero_eyebrow1">Transmisión continua &middot; sincronizada para todos</p>
       <p class="eyebrow kichwa-line">Sumak Kawsay: vivir bien, en armonía</p>
-      <p class="lede">La música de los pueblos andinos de Ecuador y de toda Latinoamérica: kichwas, quechuas, aymaras y tantas otras naciones que han llevado la zampoña, el charango y la quena de generación en generación. Kausay Radio transmite esa herencia viva, sin parar, para quien quiera escucharla.</p>
+      <p class="lede" data-i18n="hero_lede">La música de los pueblos andinos de Ecuador y de toda Latinoamérica: kichwas, quechuas, aymaras y tantas otras naciones que han llevado la zampoña, el charango y la quena de generación en generación. Kausay Radio transmite esa herencia viva, sin parar, para quien quiera escucharla.</p>
       <button class="tune-btn" id="tuneBtn" type="button">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
         <span id="tuneBtnLabel">Sintonizar</span>
@@ -71,8 +75,8 @@
       <span class="freq-badge mono">91.5 FM</span>
     </div>
     <div style="min-width:0;">
-      <p class="np-sub" id="npLabel">AHORA SUENA</p>
-      <p class="np-title" id="npTitle">Cargando programación&hellip;</p>
+      <p class="np-sub" id="npLabel" data-i18n="np_label">AHORA SUENA</p>
+      <p class="np-title" id="npTitle" data-i18n="np_loading">Cargando programación&hellip;</p>
       <div class="waveform" id="waveform"></div>
       <div class="progress-row">
         <span class="time-mono mono" id="npElapsed">00:00</span>
@@ -93,20 +97,20 @@
   <section>
     <div class="section-head">
       <div>
-        <p class="eyebrow">En el dial</p>
-        <h2 class="display">Próximas en la rotación</h2>
+        <p class="eyebrow" data-i18n="en_el_dial">En el dial</p>
+        <h2 class="display" data-i18n="proximas_rotacion">Próximas en la rotación</h2>
       </div>
       <span class="skiptxt mono" id="cycleInfo">ciclo de 16h</span>
     </div>
     <div class="track-list" id="trackList">
-      <div class="track-row"><span class="t-num mono">&middot;&middot;</span><span class="t-title">Cargando playlist.json&hellip;</span><span class="t-time mono">&ndash;&ndash;:&ndash;&ndash;</span></div>
+      <div class="track-row"><span class="t-num mono">&middot;&middot;</span><span class="t-title" data-i18n="loading_playlist">Cargando playlist.json&hellip;</span><span class="t-time mono">&ndash;&ndash;:&ndash;&ndash;</span></div>
     </div>
   </section>
 
 </main>
 
 <footer class="sitefoot">
-  <div class="wrap">
+  <div class="wrap" data-i18n="footer_copyright">
     &copy; 2026 Kausay Radio &middot; Todos los derechos reservados &middot; Salasaca, Tungurahua, Ecuador &middot; Desarrollado por Rene Masaquiza
   </div>
 </footer>
@@ -117,7 +121,7 @@
       <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
     </button>
     <div class="transport-meta">
-      <div class="tt" id="barTitle">Toca sintonizar para empezar</div>
+      <div class="tt" id="barTitle" data-i18n="bar_default_title">Toca sintonizar para empezar</div>
       <div class="ts mono" id="barTime">00:00 / 00:00</div>
       <div class="mini-progress"><i id="barProgress"></i></div>
     </div>

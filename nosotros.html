@@ -25,14 +25,18 @@
       <span class="display">Kausay Radio</span>
     </a>
     <nav class="topnav">
-      <a href="index.html">Inicio</a>
-      <a href="nosotros.html" class="active">Nosotros</a>
-      <a href="buzon.html">Buzón</a>
+      <a href="index.html" data-i18n="nav_inicio">Inicio</a>
+      <a href="nosotros.html" class="active" data-i18n="nav_nosotros">Nosotros</a>
+      <a href="buzon.html" data-i18n="nav_buzon">Buzón</a>
     </nav>
     <button class="nav-toggle" id="navToggle" type="button" aria-label="Abrir menu">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
       </button>
       <div class="stats-pill">
+      <div class="lang-toggle" id="langToggle">
+        <button type="button" class="lang-btn" data-lang="es">ES</button>
+        <button type="button" class="lang-btn" data-lang="ki">KI</button>
+      </div>
       <button class="theme-toggle" id="themeToggle" type="button">
         <svg id="themeIcon" viewBox="0 0 24 24" fill="currentColor"></svg>
         <span id="themeLabel">Modo claro</span>
@@ -45,52 +49,52 @@
 <main class="wrap">
 
   <div class="page-head">
-    <p class="eyebrow">Nosotros</p>
-    <h1 class="display">Raíces y gente</h1>
+    <p class="eyebrow" data-i18n="nav_nosotros">Nosotros</p>
+    <h1 class="display" data-i18n="raices_y_gente">Raíces y gente</h1>
   </div>
 
   <section class="nosotros-wrap">
     <div class="tabs" role="tablist">
-      <button class="tab-btn active" type="button" role="tab" data-panel="kausay">Kausay</button>
-      <button class="tab-btn" type="button" role="tab" data-panel="salasaca">Pueblo Salasaca</button>
+      <button class="tab-btn active" type="button" role="tab" data-panel="kausay" data-i18n="tab_kausay">Kausay</button>
+      <button class="tab-btn" type="button" role="tab" data-panel="salasaca" data-i18n="tab_salasaca">Pueblo Salasaca</button>
     </div>
 
     <div class="about about-single tab-panel" data-panel-content="kausay">
       <div>
-        <p class="eyebrow">Raíces</p>
-        <h2 class="display" style="text-transform:none;letter-spacing:normal;">Kausay: la palabra kichwa para &ldquo;vida&rdquo;</h2>
-        <p>En la cosmovisión andina, <em style="font-style:normal;color:var(--accent);">kausay</em> no es solo existir: es vivir en equilibrio con la Pachamama, la comunidad y la música que acompaña cada siembra, cada cosecha y cada fiesta. El sonido de la zampoña, el charango, la quena y el bombo ha marcado ese ritmo durante generaciones.</p>
-        <p>Esta rotación reúne sanjuanitos, albazos, yaravíes y otras piezas del folclor andino de Ecuador y de toda la región, para que ese sonido siga vivo, sonando sin parar, para quien quiera escucharlo.</p>
+        <p class="eyebrow" data-i18n="raices_eyebrow">Raíces</p>
+        <h2 class="display" style="text-transform:none;letter-spacing:normal;" data-i18n="kausay_title">Kausay: la palabra kichwa para &ldquo;vida&rdquo;</h2>
+        <p data-i18n="kausay_p1">En la cosmovisión andina, <em style="font-style:normal;color:var(--accent);">kausay</em> no es solo existir: es vivir en equilibrio con la Pachamama, la comunidad y la música que acompaña cada siembra, cada cosecha y cada fiesta. El sonido de la zampoña, el charango, la quena y el bombo ha marcado ese ritmo durante generaciones.</p>
+        <p data-i18n="kausay_p2">Esta rotación reúne sanjuanitos, albazos, yaravíes y otras piezas del folclor andino de Ecuador y de toda la región, para que ese sonido siga vivo, sonando sin parar, para quien quiera escucharlo.</p>
       </div>
     </div>
 
     <div class="about tab-panel" data-panel-content="salasaca" hidden>
       <div>
-        <p class="eyebrow">Dedicado a</p>
-        <h2 class="display" style="text-transform:none;letter-spacing:normal;">El pueblo Salasaca</h2>
-        <p>El pueblo Salasaca vive en 17 comunidades del cantón Pelileo, en Tungurahua, y es uno de los pueblos kichwa de la Sierra ecuatoriana. Música y fiesta van de la mano en su calendario: las fiestas de Caporales marcan la primera cosecha, Corpus Christi la gran cosecha y los Pendoneros y Capitán acompañan la siembra, todas al son del pingullo y el bombo. En junio, el Inti Raymi reúne danzas y rituales colectivos durante varios días.</p>
-        <p>Se les reconoce por su vestimenta: camisa y pantalón blanco de lienzo, poncho negro largo y angosto, sombrero de lana blanco con cinta roja o verde. También por sus tapices tejidos a mano en telares, teñidos con cochinilla, índigo y nogal, que cuentan su historia hilo a hilo. Esta sección de Kausay Radio es un pequeño homenaje a esa identidad que sigue viva.</p>
+        <p class="eyebrow" data-i18n="dedicado_a">Dedicado a</p>
+        <h2 class="display" style="text-transform:none;letter-spacing:normal;" data-i18n="salasaca_title">El pueblo Salasaca</h2>
+        <p data-i18n="salasaca_p1">El pueblo Salasaca vive en 17 comunidades del cantón Pelileo, en Tungurahua, y es uno de los pueblos kichwa de la Sierra ecuatoriana. Música y fiesta van de la mano en su calendario: las fiestas de Caporales marcan la primera cosecha, Corpus Christi la gran cosecha y los Pendoneros y Capitán acompañan la siembra, todas al son del pingullo y el bombo. En junio, el Inti Raymi reúne danzas y rituales colectivos durante varios días.</p>
+        <p data-i18n="salasaca_p2">Se les reconoce por su vestimenta: camisa y pantalón blanco de lienzo, poncho negro largo y angosto, sombrero de lana blanco con cinta roja o verde. También por sus tapices tejidos a mano en telares, teñidos con cochinilla, índigo y nogal, que cuentan su historia hilo a hilo. Esta sección de Kausay Radio es un pequeño homenaje a esa identidad que sigue viva.</p>
       </div>
       <div class="stat-grid">
-        <div class="stat"><div class="num mono">~12,000</div><div class="lbl">habitantes</div></div>
-        <div class="stat"><div class="num mono">17</div><div class="lbl">comunidades</div></div>
-        <div class="stat"><div class="num mono">Kichwa</div><div class="lbl">idioma vivo</div></div>
-        <div class="stat"><div class="num mono">Tapices</div><div class="lbl">tejidos en telar</div></div>
+        <div class="stat"><div class="num mono">~12,000</div><div class="lbl" data-i18n="lbl_habitantes">habitantes</div></div>
+        <div class="stat"><div class="num mono">17</div><div class="lbl" data-i18n="lbl_comunidades">comunidades</div></div>
+        <div class="stat"><div class="num mono">Kichwa</div><div class="lbl" data-i18n="lbl_idioma_vivo">idioma vivo</div></div>
+        <div class="stat"><div class="num mono">Tapices</div><div class="lbl" data-i18n="lbl_tejidos_telar">tejidos en telar</div></div>
       </div>
     </div>
 
     <div class="gallery-wrap tab-panel" data-panel-content="salasaca" hidden>
-      <p class="eyebrow">En imágenes</p>
-      <h2 class="display" style="text-transform:none;letter-spacing:normal;font-size:1.2rem;margin:4px 0 16px;">Fiestas y comparsas del pueblo Salasaca</h2>
+      <p class="eyebrow" data-i18n="galeria_eyebrow">En imágenes</p>
+      <h2 class="display" style="text-transform:none;letter-spacing:normal;font-size:1.2rem;margin:4px 0 16px;" data-i18n="galeria_title">Fiestas y comparsas del pueblo Salasaca</h2>
       <div class="gallery">
         <div class="gallery-track" id="galleryTrack">
-          <figure class="gallery-slide"><img src="images/salasaca/salasaca-01.jpg" alt="Comparsa con pingullo y bombo en una fiesta salasaca" loading="lazy"><figcaption>Comparsa con pingullo y bombo</figcaption></figure>
-          <figure class="gallery-slide"><img src="images/salasaca/salasaca-02.jpg" alt="Vestimenta ceremonial de las fiestas salasacas" loading="lazy"><figcaption>Vestimenta ceremonial de fiesta</figcaption></figure>
-          <figure class="gallery-slide"><img src="images/salasaca/salasaca-03.jpg" alt="Músicos recorriendo las calles durante la fiesta" loading="lazy"><figcaption>Músicos en desfile por las calles</figcaption></figure>
-          <figure class="gallery-slide"><img src="images/salasaca/salasaca-04.jpg" alt="Comunidad salasaca reunida en una celebración" loading="lazy"><figcaption>La comunidad reunida</figcaption></figure>
-          <figure class="gallery-slide"><img src="images/salasaca/salasaca-05.jpg" alt="Monumento al hombre salasaca" loading="lazy"><figcaption>Monumento al hombre salasaca</figcaption></figure>
-          <figure class="gallery-slide"><img src="images/salasaca/salasaca-06.jpg" alt="Representación de la vida tradicional salasaca" loading="lazy"><figcaption>Vida tradicional representada</figcaption></figure>
-          <figure class="gallery-slide"><img src="images/salasaca/salasaca-07.jpg" alt="Comparsa de pingulleros y bomberos en desfile" loading="lazy"><figcaption>Comparsa en desfile</figcaption></figure>
+          <figure class="gallery-slide"><img src="images/salasaca/salasaca-01.jpg" alt="Comparsa con pingullo y bombo en una fiesta salasaca" loading="lazy"><figcaption data-i18n="cap1">Comparsa con pingullo y bombo</figcaption></figure>
+          <figure class="gallery-slide"><img src="images/salasaca/salasaca-02.jpg" alt="Vestimenta ceremonial de las fiestas salasacas" loading="lazy"><figcaption data-i18n="cap2">Vestimenta ceremonial de fiesta</figcaption></figure>
+          <figure class="gallery-slide"><img src="images/salasaca/salasaca-03.jpg" alt="Músicos recorriendo las calles durante la fiesta" loading="lazy"><figcaption data-i18n="cap3">Músicos en desfile por las calles</figcaption></figure>
+          <figure class="gallery-slide"><img src="images/salasaca/salasaca-04.jpg" alt="Comunidad salasaca reunida en una celebración" loading="lazy"><figcaption data-i18n="cap4">La comunidad reunida</figcaption></figure>
+          <figure class="gallery-slide"><img src="images/salasaca/salasaca-05.jpg" alt="Monumento al hombre salasaca" loading="lazy"><figcaption data-i18n="cap5">Monumento al hombre salasaca</figcaption></figure>
+          <figure class="gallery-slide"><img src="images/salasaca/salasaca-06.jpg" alt="Representación de la vida tradicional salasaca" loading="lazy"><figcaption data-i18n="cap6">Vida tradicional representada</figcaption></figure>
+          <figure class="gallery-slide"><img src="images/salasaca/salasaca-07.jpg" alt="Comparsa de pingulleros y bomberos en desfile" loading="lazy"><figcaption data-i18n="cap7">Comparsa en desfile</figcaption></figure>
         </div>
         <button class="gallery-nav prev" id="galPrev" type="button" aria-label="Foto anterior">&#10094;</button>
         <button class="gallery-nav next" id="galNext" type="button" aria-label="Foto siguiente">&#10095;</button>
@@ -99,13 +103,13 @@
 
     <div class="about tab-panel" data-panel-content="kausay">
       <div>
-        <p class="eyebrow">Cobertura</p>
-        <h2 class="display" style="text-transform:none;letter-spacing:normal;">Nuestra cobertura</h2>
-        <p>Kausay Radio no tiene antena ni frecuencia propia: transmite 100% online, para que cualquiera, en cualquier parte del mundo, pueda escuchar el folclor andino y conocer un poco más sobre el pueblo Salasaca, en Pelileo, Tungurahua.</p>
+        <p class="eyebrow" data-i18n="cobertura_eyebrow">Cobertura</p>
+        <h2 class="display" style="text-transform:none;letter-spacing:normal;" data-i18n="cobertura_title">Nuestra cobertura</h2>
+        <p data-i18n="cobertura_p">Kausay Radio no tiene antena ni frecuencia propia: transmite 100% online, para que cualquiera, en cualquier parte del mundo, pueda escuchar el folclor andino y conocer un poco más sobre el pueblo Salasaca, en Pelileo, Tungurahua.</p>
         <div class="stat-grid">
-          <div class="stat"><div class="num mono">Online</div><div class="lbl">transmisión 24/7</div></div>
-          <div class="stat"><div class="num mono">Global</div><div class="lbl">alcance por internet</div></div>
-          <div class="stat"><div class="num mono">Salasaca</div><div class="lbl">dedicado al pueblo</div></div>
+          <div class="stat"><div class="num mono">Online</div><div class="lbl" data-i18n="lbl_24_7">transmisión 24/7</div></div>
+          <div class="stat"><div class="num mono">Global</div><div class="lbl" data-i18n="lbl_internet">alcance por internet</div></div>
+          <div class="stat"><div class="num mono">Salasaca</div><div class="lbl" data-i18n="lbl_dedicado_pueblo">dedicado al pueblo</div></div>
         </div>
       </div>
       <div class="map-wrap">
@@ -117,7 +121,7 @@
 </main>
 
 <footer class="sitefoot">
-  <div class="wrap">
+  <div class="wrap" data-i18n="footer_copyright">
     &copy; 2026 Kausay Radio &middot; Todos los derechos reservados &middot; Salasaca, Tungurahua, Ecuador &middot; Desarrollado por Rene Masaquiza
   </div>
 </footer>
@@ -128,7 +132,7 @@
       <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
     </button>
     <div class="transport-meta">
-      <div class="tt" id="barTitle">Toca sintonizar para empezar</div>
+      <div class="tt" id="barTitle" data-i18n="bar_default_title">Toca sintonizar para empezar</div>
       <div class="ts mono" id="barTime">00:00 / 00:00</div>
       <div class="mini-progress"><i id="barProgress"></i></div>
     </div>

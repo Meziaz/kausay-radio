@@ -25,14 +25,18 @@
       <span class="display">Kausay Radio</span>
     </a>
     <nav class="topnav">
-      <a href="index.html">Inicio</a>
-      <a href="nosotros.html">Nosotros</a>
-      <a href="buzon.html" class="active">Buzón</a>
+      <a href="index.html" data-i18n="nav_inicio">Inicio</a>
+      <a href="nosotros.html" data-i18n="nav_nosotros">Nosotros</a>
+      <a href="buzon.html" class="active" data-i18n="nav_buzon">Buzón</a>
     </nav>
     <button class="nav-toggle" id="navToggle" type="button" aria-label="Abrir menu">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
       </button>
       <div class="stats-pill">
+      <div class="lang-toggle" id="langToggle">
+        <button type="button" class="lang-btn" data-lang="es">ES</button>
+        <button type="button" class="lang-btn" data-lang="ki">KI</button>
+      </div>
       <button class="theme-toggle" id="themeToggle" type="button">
         <svg id="themeIcon" viewBox="0 0 24 24" fill="currentColor"></svg>
         <span id="themeLabel">Modo claro</span>
@@ -45,67 +49,67 @@
 <main class="wrap">
 
   <div class="page-head">
-    <p class="eyebrow">Buzón</p>
-    <h1 class="display">¿Quieres escribirnos?</h1>
+    <p class="eyebrow" data-i18n="nav_buzon">Buzón</p>
+    <h1 class="display" data-i18n="buzon_title">¿Quieres escribirnos?</h1>
   </div>
 
   <section class="buzon-grid">
     <div class="buzon-info">
-      <p>Estamos para escucharte. Pedidos de canciones, saludos o comentarios sobre la radio: escríbenos y te respondemos lo antes posible.</p>
+      <p data-i18n="buzon_intro">Estamos para escucharte. Pedidos de canciones, saludos o comentarios sobre la radio: escríbenos y te respondemos lo antes posible.</p>
 
       <div class="info-row">
         <div class="info-ico">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg>
         </div>
         <div>
-          <span class="info-lbl">Ubicación</span>
+          <span class="info-lbl" data-i18n="lbl_ubicacion">Ubicación</span>
           <span>Salasaca, Pelileo, Tungurahua, Ecuador</span>
         </div>
       </div>
 
       <a class="tune-btn" href="https://wa.me/593994785663" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.76-1.66-2.06-.17-.3-.02-.46.13-.61.14-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.6-.91-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.87 1.22 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.35.19 1.86.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.85.5 3.57 1.38 5.05L2 22l5.2-1.46a9.86 9.86 0 004.84 1.3h.01c5.46 0 9.9-4.45 9.9-9.91C21.96 6.45 17.5 2 12.04 2zm0 17.9h-.01a8.3 8.3 0 01-4.24-1.16l-.3-.18-3.12.87.84-3.04-.2-.31a8.26 8.26 0 01-1.27-4.17c0-4.59 3.74-8.33 8.32-8.33 2.22 0 4.3.87 5.88 2.45a8.26 8.26 0 012.44 5.87c0 4.59-3.74 8.33-8.34 8.33z"/></svg>
-        <span>Escribir por WhatsApp</span>
+        <span data-i18n="btn_whatsapp">Escribir por WhatsApp</span>
       </a>
     </div>
 
     <div class="card buzon-form-card">
-      <h2 class="display" style="text-transform:none;letter-spacing:normal;font-size:1.3rem;margin:0 0 20px;">Envíanos un mensaje</h2>
+      <h2 class="display" style="text-transform:none;letter-spacing:normal;font-size:1.3rem;margin:0 0 20px;" data-i18n="form_card_title">Envíanos un mensaje</h2>
       <form id="contactForm">
         <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
 
         <div class="field">
-          <label for="fName">Nombre</label>
-          <input type="text" id="fName" name="name" placeholder="Tu nombre completo" required>
+          <label for="fName" data-i18n="lbl_nombre">Nombre</label>
+          <input type="text" id="fName" name="name" placeholder="Tu nombre completo" data-i18n-ph="ph_nombre" required>
         </div>
 
         <div class="field">
-          <label for="fEmail">Correo electrónico</label>
+          <label for="fEmail" data-i18n="lbl_correo">Correo electrónico</label>
           <input type="email" id="fEmail" name="email" placeholder="correo@ejemplo.com" required>
         </div>
 
         <div class="field">
-          <label for="fMotivo">Motivo</label>
+          <label for="fMotivo" data-i18n="lbl_motivo">Motivo</label>
           <select id="fMotivo" name="subject">
-            <option>Pedido de canción</option>
-            <option>Saludo</option>
-            <option>Comentario o sugerencia</option>
-            <option>Otro</option>
+            <option data-i18n="opt_cancion">Pedido de canción</option>
+            <option data-i18n="opt_saludo">Saludo</option>
+            <option data-i18n="opt_comentario">Comentario o sugerencia</option>
+            <option data-i18n="opt_otro">Otro</option>
           </select>
         </div>
 
         <div class="field">
-          <label for="fMsg">Mensaje</label>
-          <textarea id="fMsg" name="message" rows="5" placeholder="Cuéntanos en qué podemos ayudarte..." required></textarea>
+          <label for="fMsg" data-i18n="lbl_mensaje">Mensaje</label>
+          <textarea id="fMsg" name="message" rows="5" placeholder="Cuéntanos en qué podemos ayudarte..." data-i18n-ph="ph_mensaje" required></textarea>
         </div>
 
         <div class="field">
-          <label for="fCheck">Verificación: &iquest;cu&aacute;nto es <span id="capA">4</span> + <span id="capB">3</span> =?</label>
-          <input type="text" id="fCheck" inputmode="numeric" placeholder="Escribe el resultado" required>
+          <label for="fCheck"><span data-i18n="verif_label">Verificación: &iquest;cu&aacute;nto es</span> <span id="capA">4</span> + <span id="capB">3</span> =?</label>
+          <input type="text" id="fCheck" inputmode="numeric" placeholder="Escribe el resultado" data-i18n-ph="ph_resultado" required>
         </div>
 
         <button class="tune-btn" type="submit" id="submitBtn" style="width:100%;justify-content:center;">
-          <span id="submitLabel">Enviar mensaje</span>
+          <span id="submitLabel" data-i18n="btn_enviar">Enviar mensaje</span>
         </button>
 
         <p class="form-status" id="formStatus" hidden></p>
@@ -116,7 +120,7 @@
 </main>
 
 <footer class="sitefoot">
-  <div class="wrap">
+  <div class="wrap" data-i18n="footer_copyright">
     &copy; 2026 Kausay Radio &middot; Todos los derechos reservados &middot; Salasaca, Tungurahua, Ecuador &middot; Desarrollado por Rene Masaquiza
   </div>
 </footer>
@@ -127,7 +131,7 @@
       <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
     </button>
     <div class="transport-meta">
-      <div class="tt" id="barTitle">Toca sintonizar para empezar</div>
+      <div class="tt" id="barTitle" data-i18n="bar_default_title">Toca sintonizar para empezar</div>
       <div class="ts mono" id="barTime">00:00 / 00:00</div>
       <div class="mini-progress"><i id="barProgress"></i></div>
     </div>

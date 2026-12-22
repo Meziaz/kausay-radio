@@ -100,7 +100,7 @@ header.topbar{
 .brand .display{font-size:clamp(1.3rem,3vw,1.6rem);line-height:1;color:var(--ink);}
 .brand .tagline{font-size:0.78rem;color:var(--muted);letter-spacing:0.04em;}
 .stats-pill{
-  display:flex;align-items:center;gap:14px;justify-self:end;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:10px;justify-self:end;
   font-size:0.78rem;color:var(--muted);
 }
 .live-chip{
@@ -130,6 +130,18 @@ header.topbar{
 }
 .theme-toggle:hover{color:var(--ink);border-color:var(--accent);}
 .theme-toggle svg{width:13px;height:13px;flex-shrink:0;}
+
+.lang-toggle{
+  display:inline-flex;align-items:center;gap:2px;
+  border:1px solid var(--line-strong);border-radius:999px;padding:2px;
+}
+.lang-btn{
+  border:none;background:transparent;color:var(--muted);cursor:pointer;
+  font-family:'JetBrains Mono',monospace;font-size:0.72rem;font-weight:700;
+  letter-spacing:0.04em;padding:4px 10px;border-radius:999px;line-height:1;
+}
+.lang-btn:hover{color:var(--ink);}
+.lang-btn.active{background:var(--accent);color:var(--accent-ink);}
 
 .topnav{display:flex;align-items:center;gap:22px;}
 .topnav a{
