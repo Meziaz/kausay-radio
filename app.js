@@ -145,7 +145,8 @@
     if (!('mediaSession' in navigator)) return;
     try{
       navigator.mediaSession.metadata = new MediaMetadata({
-        title: track.title, artist: 'Kausay Radio', album: 'Folclor andino en vivo'
+        title: track.title, artist: 'Kausay Radio', album: 'Folclor andino en vivo',
+        artwork: [{ src: 'images/logo.png', sizes: '320x320', type: 'image/png' }]
       });
       navigator.mediaSession.setActionHandler('play', function(){ attemptPlay(); });
       navigator.mediaSession.setActionHandler('pause', function(){ audio.pause(); });
@@ -159,6 +160,9 @@
     var p = audio.play();
     if (p && p.catch){
       p.catch(function(){
+        state.isPlaying = false;
+        setLiveUI(false);
+        setMediaSessionState('paused');
         var tuneBtn = $id('tuneBtn');
         var tuneBtnLabel = $id('tuneBtnLabel');
         if (tuneBtn){ tuneBtn.hidden = false; tuneBtn.disabled = false; }
